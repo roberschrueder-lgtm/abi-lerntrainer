@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Abi 2027 Lerntrainer</title>
+<meta name="description" content="Karteikarten-Trainer fürs NRW-Abitur 2027: Erdkunde LK, Englisch LK, Biologie, Mathe.">
+<meta name="theme-color" content="#2443d6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Abi 2027">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+
+<header><div class="wrap">
+  <div class="top">
+    <div><h1>Abi 2027</h1><div style="opacity:.85">NRW · Erdkunde LK · Englisch LK · Bio · Mathe mündlich</div></div>
+    <div class="cd"><b id="cdN">–</b><span id="cdT">Tage bis zur ersten Prüfung</span>
+      <label>Datum <input type="date" id="exam"></label></div>
+  </div>
+  <div class="today"><button class="go" id="goAll">Alle fälligen lernen</button><p id="dueAll"></p></div>
+</div></header>
+
+<main class="wrap">
+<section class="subs" id="subs"></section>
+
+<section class="panel" id="panel" style="--sc:#2443d6">
+  <h2 id="pT"></h2>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-t="topics" aria-selected="true">Themen</button>
+    <button role="tab" data-t="info" aria-selected="false">Prüfung</button>
+    <button role="tab" data-t="own" aria-selected="false">Eigene Karten</button>
+  </div>
+  <div id="vTopics"></div>
+  <div id="vInfo" class="hide info"></div>
+  <div id="vOwn" class="hide">
+    <p style="color:var(--mut);margin:0">Ergänze, was dein Lehrer betont: Fallbeispiele, Lektüren, Definitionen. Eigene Karten laufen mit im Wiederholungssystem.</p>
+    <form class="add" id="addF">
+      <select id="addTopic" aria-label="Thema"></select>
+      <textarea id="addQ" rows="2" placeholder="Frage (Vorderseite)" required></textarea>
+      <textarea id="addA" rows="4" placeholder="Antwort (Rückseite)" required></textarea>
+      <button>Karte hinzufügen</button>
+    </form>
+    <div id="ownList"></div>
+  </div>
+</section>
+<section class="bk"><h2>Sicherung</h2><p>Dein Fortschritt liegt nur auf diesem Gerät. Exportiere ab und zu ein Backup, damit nichts verloren geht, und importiere es auf einem neuen Handy.</p><div class="bkb"><button id="exp">Backup exportieren</button><label class="filebtn">Backup importieren<input type="file" id="imp" accept="application/json,.json"></label></div></section>
+<p class="src" style="margin:40px 0 30px">Themen nach den offiziellen „Vorgaben Abitur 2027“ des Schulministeriums NRW (<a href="https://www.standardsicherung.schulministerium.nrw.de/cms/zentralabitur-gost/faecher/">standardsicherung.nrw.de</a>). Karteninhalte sind eine kompakte Zusammenfassung des Schulstoffs: im Zweifel gilt, was dein Kurs und dein Lehrer festlegen.</p>
+</main>
+
+<div class="learn hide" id="learn">
+  <div class="lh"><strong id="lTitle"></strong><button id="lClose">Beenden</button></div>
+  <div class="prog"><i id="lProg"></i></div>
+  <button class="fc" id="fc"></button>
+  <div class="rate hide" id="rate">
+    <button class="r0" data-r="0">Nochmal</button>
+    <button class="r1" data-r="1">Wusste ich</button>
+    <button class="r2" data-r="2">Sicher</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="cards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
