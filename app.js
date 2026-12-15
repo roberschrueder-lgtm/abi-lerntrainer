@@ -18,12 +18,12 @@ for (const s of S) T[s.k].forEach((tp, ti) => tp.c.trim().split(/\n\s*\n/).forEa
 
 // ---------- Zustand ----------
 const LK = "abi27";
-let st = { c: {}, u: [], exams: {}, goal: 20, log: {}, flag: {}, best: 0 };
+let st = { c: {}, u: [], exams: {}, goal: 20, log: {}, flag: {}, best: 0, ex: {}, tm: null };
 try { const j = JSON.parse(localStorage.getItem(LK)); if (j) st = Object.assign(st, j); } catch (e) {}
 // Migration v1: ein gemeinsames Prüfungsdatum → schriftliche Fächer
 if (st.exam && !Object.keys(st.exams).length) { for (const k of ["ek", "en", "bi"]) st.exams[k] = st.exam; }
 delete st.exam;
-for (const k of ["exams", "log", "flag"]) if (!st[k] || typeof st[k] !== "object") st[k] = {};
+for (const k of ["exams", "log", "flag", "ex"]) if (!st[k] || typeof st[k] !== "object") st[k] = {};
 if (!Array.isArray(st.u)) st.u = [];
 
 function save() {
@@ -36,6 +36,7 @@ function merge(a, b) { // a = importiert, b = aktuell; neuere Kartenstände gewi
   for (const d in a.log || {}) o.log[d] = Math.max(o.log[d] || 0, a.log[d]);
   const ids = new Set(o.u.map(x => x.id)); o.u = o.u.concat((a.u || []).filter(x => !ids.has(x.id)));
   o.best = Math.max(a.best || 0, b.best || 0);
+  o.ex = Object.assign({}, a.ex || {}, b.ex || {});
   return o;
 }
 
@@ -86,6 +87,7 @@ const I = {
   home: '<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
   stack: '<svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M7 4h10"/></svg>',
   search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  exam: '<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>',
   chart: '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   undo: '<svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>',
@@ -93,7 +95,7 @@ const I = {
   backc: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>',
   star: '<svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>'
 };
-const TABS = [["heute", "Heute", I.home], ["faecher", "Fächer", I.stack], ["suche", "Suche", I.search], ["statistik", "Statistik", I.chart]];
+const TABS = [["heute", "Heute", I.home], ["faecher", "Fächer", I.stack], ["pruefen", "Prüfen", I.exam], ["suche", "Suche", I.search], ["statistik", "Statistik", I.chart]];
 $("#lClose").innerHTML = I.x; $("#lUndo").innerHTML = I.undo;
 
 function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2600); }
@@ -106,6 +108,84 @@ function subjRow(s) {
     <span class="dot"></span>
     <span class="grow"><h3>${esc(s.n)}</h3><div class="sub">${esc(s.l)}${p && p.left >= 0 ? ` · noch ${p.left} Tage` : ""}</div><div style="margin-top:8px">${meter(x, COL[s.k])}</div></span>
     <span class="badge ${x.due ? "" : "z"} num" aria-label="${x.due} fällig">${x.due}</span>${I.chev}</button>`;
+}
+
+
+// ---------- Prüfen: Probeklausuren, mündliche Probeprüfungen, Training ----------
+const exS = id => st.ex[id] || (st.ex[id] = { n: {}, p: {}, o: {} });
+const scorable = e => e.sections.flatMap(sec => sec.tasks).filter(t => t.pts > 0);
+function exResult(e) {
+  const x = st.ex[e.id]; if (!x) return null;
+  let max = 0, got = 0, done = 0, n = 0;
+  e.sections.forEach((sec, si) => sec.tasks.forEach((t, ti) => { if (!t.pts) return; n++; max += t.pts; const v = x.p[si + "-" + ti]; if (v !== undefined && v !== "") { done++; got += +v; } }));
+  if (!n || done < n) return null;
+  const pct = got / max * 100, np = GRADE.find(g => pct >= g[0])[1];
+  return { got, max, np };
+}
+function exRow(e) {
+  const r = exResult(e), x = st.ex[e.id], started = x && (Object.keys(x.n).some(k => x.n[k]) || Object.keys(x.o).length);
+  const right = r ? `<span class="num" style="font-weight:600">${r.np} NP</span>` : started ? `<span class="small mut">begonnen</span>` : "";
+  return `<button class="row" data-go="exam:${e.id}" style="--c:${COL[e.s]}"><span class="dot"></span><span class="grow"><h3>${esc(e.title)}</h3><div class="sub">${esc(subj(e.s).n)} · ${esc(e.meta)}</div></span>${right}${I.chev}</button>`;
+}
+function vPruefen() {
+  const g = k => EX.filter(e => e.kind === k);
+  return `<div class="head"><h1>Prüfen</h1></div>
+  <p class="mut" style="margin:-6px 4px 4px">Prüfungsnah üben: erst selbst lösen, dann mit dem Erwartungshorizont vergleichen und Punkte vergeben.</p>
+  <h2>Probeklausuren</h2><div class="group">${g("klausur").map(exRow).join("")}</div>
+  <h2>Mündliche Probeprüfung · Mathe</h2><div class="group">${g("muendlich").map(exRow).join("")}</div>
+  <h2>Klausurtraining · kurze Aufgaben</h2><div class="group">${g("training").map(exRow).join("")}</div>
+  <p class="small mut" style="margin:12px 4px">Alle Aufgaben und Texte sind eigens für diese App geschrieben und an die Aufgabenformate des NRW-Abiturs angelehnt. Original-Abiturklausuren findest du über deine Schule.</p>`;
+}
+function fmtClock(ms) { const t = Math.max(0, Math.round(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(sec).padStart(2, "0"); }
+const tmLeft = () => !st.tm ? 0 : st.tm.end ? st.tm.end - Date.now() : st.tm.left;
+function timerHtml(e) {
+  const mine = st.tm && st.tm.id === e.id, run = mine && st.tm.end;
+  return `<div class="timer"><div><div class="small mut">${e.kind === "muendlich" ? "Vorbereitungszeit" : "Bearbeitungszeit"}</div><div class="clock num" id="clock">${fmtClock(mine ? tmLeft() : e.min * 60000)}</div></div>
+  <div style="display:flex;gap:8px"><button class="btn sec" style="width:auto;min-height:40px" data-tm="${run ? "pause" : "start"}">${run ? "Pause" : mine ? "Weiter" : "Starten"}</button>${mine ? `<button class="btn sec" style="width:auto;min-height:40px" data-tm="reset">Zurücksetzen</button>` : ""}</div></div>`;
+}
+function vExam(id) {
+  const e = EX.find(x => x.id === id); if (!e) return vPruefen();
+  const x = exS(id), r = exResult(e);
+  const secs = e.sections.map((sec, si) => `<h2>${esc(sec.title)}</h2>
+    ${sec.material.map(m => `<details class="group mat" open><summary class="row"><span class="grow"><h3>${esc(m.t)}</h3></span></summary>
+      ${m.audio ? `<div class="pad" style="padding-bottom:0"><div class="btns"><button class="btn pri" data-speak="${si}">Anhören (zweimal)</button><button class="btn sec" data-speak="stop">Stopp</button></div><p class="small mut" style="margin-top:8px">Erst hören und Fragen beantworten, dann das Transkript lesen.</p></div>
+        <details class="pad"><summary class="small" style="color:var(--acc);cursor:pointer">Transkript anzeigen</summary><div class="body">${esc(m.body)}</div></details>`
+      : `<div class="pad body">${esc(m.body)}</div>`}</details>`).join("")}
+    ${sec.tasks.map((t, ti) => { const k = si + "-" + ti, op = x.o[k];
+      return `<div class="group task"><div class="pad"><div class="tline"><span class="tag" style="--c:${COL[e.s]}">${esc(t.op)}</span>${t.pts ? `<span class="small mut num">${t.pts} P.</span>` : ""}</div>
+      <p class="body" style="margin-top:10px">${esc(t.text)}</p>
+      <textarea rows="4" data-note="${k}" placeholder="Deine Lösung in Stichpunkten">${esc(x.n[k] || "")}</textarea>
+      <button class="btn sec" style="margin-top:10px" data-sol="${k}">${op ? "Lösung ausblenden" : "Lösung zeigen"}</button></div>
+      ${op ? `<div class="sol pad"><div class="small" style="font-weight:600;margin-bottom:6px">Erwartungshorizont</div><div class="body">${esc(t.sol)}</div>
+        ${t.pts ? `<label class="field" style="padding:12px 0 0"><span>Deine Punkte</span><span><input type="number" inputmode="numeric" min="0" max="${t.pts}" data-pts="${k}" value="${esc(x.p[k] ?? "")}" class="ptin num"> / ${t.pts}</span></label>` : ""}</div>` : ""}
+      </div>`; }).join("")}`).join("");
+  const sum = scorable(e).length ? `<h2>Ergebnis</h2><div class="group pad">${r ? `<div style="display:flex;align-items:baseline;gap:8px"><span class="num" style="font-size:34px;font-weight:650">${r.got}</span><span class="mut num">/ ${r.max} Punkte · ${r.np} Notenpunkte</span></div><p class="small mut" style="margin-top:6px">Umrechnung nach der üblichen NRW-Tabelle, nur als Richtwert.</p>` : `<p class="mut">Vergib bei allen Teilaufgaben Punkte, dann erscheint hier dein Ergebnis mit Notenpunkten.</p>`}</div>` : "";
+  return `<button class="back" data-go="pruefen">${I.backc}Prüfen</button>
+  <div class="head" style="margin-top:0"><div><div class="eyebrow">${esc(subj(e.s).n)} · ${esc(e.meta)}</div><h1>${esc(e.title)}</h1></div></div>
+  ${e.note ? `<div class="group pad small mut" style="margin-bottom:12px">${esc(e.note)}</div>` : ""}
+  <div class="group${st.tm && st.tm.id === e.id && st.tm.end ? " run" : ""}" id="tbox">${timerHtml(e)}</div>
+  ${secs}${sum}
+  <div style="margin-top:16px"><button class="btn sec" data-exreset="${esc(id)}">Notizen und Punkte löschen</button></div>`;
+}
+let tick = 0;
+function runTick() {
+  clearInterval(tick);
+  if (!st.tm || !st.tm.end) return;
+  tick = setInterval(() => {
+    const c = $("#clock"), l = tmLeft();
+    if (l <= 0) { st.tm = { id: st.tm.id, left: 0 }; save(); clearInterval(tick); toast("Zeit ist um"); if (navigator.vibrate) navigator.vibrate([200, 100, 200]); if (view === "exam" && $("#tbox")) { $("#tbox").innerHTML = timerHtml(EX.find(e => e.id === arg)); $("#tbox").classList.remove("run"); } return; }
+    if (c && view === "exam" && st.tm.id === arg) c.textContent = fmtClock(l);
+  }, 1000);
+}
+function speak(e, si) {
+  const ss = window.speechSynthesis; if (!ss) { toast("Vorlesen wird auf diesem Gerät nicht unterstützt"); return; }
+  ss.cancel();
+  const m = e.sections[si].material.find(x => x.audio);
+  const voices = ss.getVoices(), v = voices.find(x => /en[-_]GB/i.test(x.lang)) || voices.find(x => /^en/i.test(x.lang));
+  const say = (txt) => { const u = new SpeechSynthesisUtterance(txt); u.lang = v ? v.lang : "en-GB"; if (v) u.voice = v; u.rate = 0.95; return u; };
+  const text = m.body.replace(/^(Presenter|Tolu):\s*/gm, "");
+  const u1 = say(text), pause = say(" . . . "), u2 = say(text);
+  ss.speak(u1); ss.speak(pause); ss.speak(u2);
 }
 
 // ---------- Ansichten ----------
@@ -215,20 +295,22 @@ function vStatistik() {
 
 function render(keepFocus) {
   const v = $("#view"), y = window.scrollY;
-  v.innerHTML = view === "heute" ? vHeute() : view === "faecher" ? vFaecher() : view === "fach" ? vFach(arg) : view === "suche" ? vSuche() : vStatistik();
-  $("#nav").innerHTML = TABS.map(([k, n, ic]) => `<button data-go="${k}" ${(view === k || (view === "fach" && k === "faecher")) ? 'aria-current="page"' : ""}>${ic}<span>${n}</span></button>`).join("");
+  v.innerHTML = view === "heute" ? vHeute() : view === "faecher" ? vFaecher() : view === "fach" ? vFach(arg) : view === "suche" ? vSuche() : view === "pruefen" ? vPruefen() : view === "exam" ? vExam(arg) : vStatistik();
+  $("#nav").innerHTML = TABS.map(([k, n, ic]) => `<button data-go="${k}" ${(view === k || (view === "fach" && k === "faecher") || (view === "exam" && k === "pruefen")) ? 'aria-current="page"' : ""}>${ic}<span>${n}</span></button>`).join("");
   if (keepFocus) window.scrollTo(0, y);
 }
 function go(target) {
   const [v, a] = target.split(":"); view = v; arg = a || null;
-  const hash = v === "fach" ? "fach-" + a : v;
+  const hash = v === "fach" || v === "exam" ? v + "-" + a : v;
+  if (window.speechSynthesis) speechSynthesis.cancel();
   if (location.hash.slice(1) !== hash) history.replaceState(null, "", "#" + hash);
   render(); window.scrollTo(0, 0);
 }
 function fromHash() {
   const hs = location.hash.slice(1);
   if (hs.startsWith("fach-") && subj(hs.slice(5))) { view = "fach"; arg = hs.slice(5); }
-  else if (["heute", "faecher", "suche", "statistik"].includes(hs)) view = hs;
+  else if (hs.startsWith("exam-") && EX.some(e => e.id === hs.slice(5))) { view = "exam"; arg = hs.slice(5); }
+  else if (["heute", "faecher", "pruefen", "suche", "statistik"].includes(hs)) view = hs;
   render();
 }
 
@@ -246,6 +328,18 @@ document.addEventListener("click", e => {
     else if (t === "marked") startSession("marked", "Markierte Karten");
     return;
   }
+  const so = e.target.closest("[data-sol]");
+  if (so) { const x = exS(arg), k = so.dataset.sol; x.o[k] ? delete x.o[k] : (x.o[k] = 1); save(); render(true); return; }
+  const tmb = e.target.closest("[data-tm]");
+  if (tmb) { const ex = EX.find(z => z.id === arg), a = tmb.dataset.tm;
+    if (a === "start") { const left = st.tm && st.tm.id === arg ? st.tm.left : ex.min * 60000; st.tm = { id: arg, end: Date.now() + left }; }
+    else if (a === "pause") st.tm = { id: arg, left: tmLeft() };
+    else st.tm = null;
+    save(); const tb = $("#tbox"); tb.innerHTML = timerHtml(ex); tb.classList.toggle("run", !!(st.tm && st.tm.end)); runTick(); return; }
+  const sp = e.target.closest("[data-speak]");
+  if (sp) { if (sp.dataset.speak === "stop") { if (window.speechSynthesis) speechSynthesis.cancel(); } else speak(EX.find(z => z.id === arg), +sp.dataset.speak); return; }
+  const xr = e.target.closest("[data-exreset]");
+  if (xr) { if (xr.dataset.confirm) { delete st.ex[xr.dataset.exreset]; save(); render(); toast("Gelöscht"); } else { xr.dataset.confirm = 1; xr.textContent = "Wirklich löschen? Nochmal tippen"; xr.style.color = "var(--bad)"; } return; }
   const f = e.target.closest("[data-f]"); if (f) { qFilter = f.dataset.f; for (const b of document.querySelectorAll("[data-f]")) b.setAttribute("aria-pressed", b === f); refreshResults(); return; }
   const o = e.target.closest("[data-open]"); if (o) { const id = o.dataset.open; open.has(id) ? open.delete(id) : open.add(id); refreshResults(); return; }
   const gg = e.target.closest("[data-g]"); if (gg) { st.goal = +gg.dataset.g; save(); render(true); return; }
@@ -255,10 +349,12 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("input", e => {
   if (e.target.id === "q") { query = e.target.value; open.clear(); refreshResults(); }
+  if (e.target.dataset.note) { exS(arg).n[e.target.dataset.note] = e.target.value; clearTimeout(save.t); save.t = setTimeout(save, 600); }
 });
 document.addEventListener("change", e => {
   if (e.target.id === "examIn") { st.exams[arg] = e.target.value; save(); render(true); }
   if (e.target.id === "imp") importBackup(e.target);
+  if (e.target.dataset.pts) { const t = e.target, mx = +t.max; let v = t.value === "" ? "" : Math.max(0, Math.min(mx, Math.round(+t.value))); exS(arg).p[t.dataset.pts] = v; save(); render(true); }
 });
 document.addEventListener("submit", e => {
   if (e.target.id !== "addF") return; e.preventDefault();
@@ -369,6 +465,7 @@ async function importBackup(inp) {
 
 // ---------- Start ----------
 fromHash();
+runTick();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 }

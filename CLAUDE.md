@@ -6,8 +6,9 @@ Installierbare Web-App (PWA) mit Karteikarten fürs NRW-Abitur 2027. Fächer: Er
 - `index.html` – Seitenstruktur
 - `styles.css` – Design (Hell/Dunkel über `light-dark()`)
 - `cards.js` – **alle Lerninhalte**: `T` (Themen + Karten pro Fach), `S` (Fächer, Farben, Prüfungsinfos)
-- `app.js` – Logik: Ansichten Heute/Fächer/Suche/Statistik (Hash-Routing), Lernrunde (Leitner, Rückgängig, Markieren), Lernplan pro Prüfungstermin, Tagesziel/Serie, eigene Karten, Backup
-- Zustand in localStorage `abi27`: `c` Kartenstand {b Box, d fällig JJJJMMTT, t Zeit}, `u` eigene Karten, `exams` Termine pro Fach, `goal`, `log` Wiederholungen pro Tag, `flag` markierte Karten, `best` beste Serie
+- `exams.js` – Probeklausuren, mündliche Probeprüfungen, Klausurtraining (`EX`) und NRW-Notentabelle (`GRADE`). IDs nicht ändern (Notizen/Punkte hängen daran). Alle Texte selbst geschrieben, keine Original-Abiaufgaben.
+- `app.js` – Logik: Ansichten Heute/Fächer/Prüfen/Suche/Statistik (Hash-Routing), Lernrunde (Leitner, Rückgängig, Markieren), Lernplan pro Prüfungstermin, Tagesziel/Serie, eigene Karten, Backup
+- Zustand in localStorage `abi27`: `c` Kartenstand {b Box, d fällig JJJJMMTT, t Zeit}, `u` eigene Karten, `exams` Termine pro Fach, `goal`, `log` Wiederholungen pro Tag, `flag` markierte Karten, `best` beste Serie, `ex` Notizen/Punkte/offene Lösungen pro Klausur, `tm` laufender Timer
 - `sw.js` – Service Worker für Offline-Betrieb
 - `manifest.webmanifest`, `icons/` – Installation auf dem Homescreen
 
@@ -26,4 +27,4 @@ Ruhig und nativ: Systemschrift, neutrale Flächen, ein Blau-Akzent, Fachfarben n
 
 ## Ideen für später
 - Karten aus Fotos von Unterlagen erzeugen (Claude API, Key nie im Frontend speichern)
-- Übungsaufgaben aus alten Abiklausuren
+- Weitere Probeklausuren (je Fach mehrere Inhaltsfelder abdecken)

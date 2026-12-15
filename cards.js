@@ -261,6 +261,77 @@ Aufbau einer Atlas- oder Materialauswertung?
 Einleitung: Thema, Raum, Quellen
 Hauptteil: Material systematisch auswerten, Daten mit Zahlen belegen, Zusammenhänge herstellen
 Schluss: Ergebnis zur Aufgabenfrage, bei AFB III eigenes begründetes Urteil`}
+,
+{t:"Raumbeispiele für die Klausur",f:"Konkrete Fallbeispiele mit Fakten, um Konzepte in Klausuren zu belegen",c:`Raumbeispiel Ruhrgebiet: Kernfakten?
+Polyzentrischer Ballungsraum, gut 5 Mio. Einwohner in 53 Kommunen
+Ende des Steinkohlebergbaus 2018 (Zeche Prosper-Haniel, Bottrop)
+Zeche Zollverein (Essen) seit 2001 UNESCO-Welterbe
+Duisburger Hafen: größter Binnenhafen Europas, Logistikdrehscheibe
+Über 20 Hochschulen, Umbau der Emscher vom Abwasserkanal zum naturnahen Fluss
+Nutzbar für: Strukturwandel, Tertiärisierung, Flächenrecycling, Monostruktur
+
+Raumbeispiel Detroit (Rust Belt): Kernfakten?
+Früher Zentrum der US-Autoindustrie (Motor City)
+Niedergang durch Automatisierung, Verlagerung, Konkurrenz aus Asien
+Starke Schrumpfung, Leerstand, 2013 Insolvenz der Stadt
+Teilweise Revitalisierung der Innenstadt, große soziale Unterschiede
+Nutzbar für: Monostruktur, Schrumpfung, Fragmentierung
+
+Raumbeispiel Silicon Valley: Kernfakten?
+Südlich von San Francisco, Hightech-Cluster (Software, Halbleiter, Internetkonzerne)
+Standortfaktoren: Stanford University, Risikokapital, Fachkräfte aus aller Welt, Netzwerke
+Probleme: extreme Wohnkosten, Verdrängung, Pendelverkehr, Obdachlosigkeit
+Nutzbar für: Cluster, Wachstumsregion, weiche Standortfaktoren
+
+Raumbeispiel Shenzhen: Kernfakten?
+1980 eine der ersten Sonderwirtschaftszonen Chinas
+Vom Grenzort zur Megastadt mit Elektronik- und Hightech-Industrie
+Steuervorteile, ausländische Investitionen, billige Arbeitskräfte, Nähe zu Hongkong
+Nutzbar für: Wachstumsregion, Strategien zum Abbau von Disparitäten, Metropolisierung
+
+Raumbeispiel Lagos: Kernfakten?
+Größte Stadt Nigerias und eine der größten Megastädte Afrikas (Einwohnerzahl nur geschätzt)
+Starker Zuzug, großer informeller Sektor, Verkehrsprobleme
+Makoko: Marginalsiedlung auf Pfählen in der Lagune
+Eko Atlantic: auf aufgeschüttetem Land gebautes Viertel für Wohlhabende
+Nutzbar für: Metropolisierung, Marginalisierung, Fragmentierung
+
+Raumbeispiel Palmöl in Indonesien: Kernfakten?
+Indonesien ist weltweit größter Palmölproduzent
+Plantagen v. a. auf Sumatra und Borneo, oft nach Regenwaldrodung und Trockenlegung von Torfmooren
+Folgen: Artenverlust (z. B. Orang-Utan), CO₂-Freisetzung, Brände, Landkonflikte
+Gegenansatz: Zertifizierung (RSPO), die aber als lückenhaft kritisiert wird
+Nutzbar für: Plantagenwirtschaft, Agrobusiness, Nachhaltigkeit, Klimawandel
+
+Raumbeispiel Almería („Plastikmeer“): Kernfakten?
+Südspanien, über 30.000 ha Gewächshäuser für Obst und Gemüse
+Exportorientiert, ganzjährige Ernte für Europas Supermärkte
+Probleme: Übernutzung des Grundwassers, Versalzung, Plastikmüll, prekäre Arbeit von Migranten
+Nutzbar für: Intensivierung in den Subtropen, virtuelles Wasser, Nachhaltigkeit
+
+Raumbeispiel Soja im Cerrado (Brasilien): Kernfakten?
+Savannengebiet, in wenigen Jahrzehnten großflächig in Sojaanbau umgewandelt
+Agrobusiness mit großen Betrieben, Export v. a. als Tierfutter
+Folgen: Verlust von Biodiversität, Wasserhaushalt, Landkonflikte
+Nutzbar für: Agrobusiness, Cash Crops, Weltmarktverflechtung
+
+Raumbeispiel Barcelona: Kernfakten?
+Stark wachsender Städte- und Kreuzfahrttourismus
+Overtourism: steigende Mieten, Ferienwohnungen verdrängen Bewohner, Proteste
+Maßnahmen: Tourismusabgabe, Lenkung, angekündigtes Auslaufen von Lizenzen für Ferienwohnungen
+Nutzbar für: Overtourism, Gentrifizierung, Stadtentwicklung
+
+Raumbeispiel Malediven: Kernfakten?
+Inselstaat im Indischen Ozean, Tourismus ist wichtigster Wirtschaftszweig
+Resortinseln (oft „eine Insel, ein Resort“), stark von Importen abhängig → hohe Sickerrate
+Durch Meeresspiegelanstieg existenziell bedroht
+Nutzbar für: Tourismus als Wirtschaftsfaktor, Sickerrate, Klimawandel
+
+Raumbeispiel Berlin Prenzlauer Berg: Kernfakten?
+Altbauviertel, nach 1990 saniert, Zuzug von Studierenden und Kreativen, dann Besserverdienenden
+Mieten stiegen stark, große Teile der früheren Bewohnerschaft zogen weg
+Gilt als Lehrbuchbeispiel für Gentrifizierung
+Nutzbar für: Gentrifizierung, sozialer Wandel in Städten`}
 ];
 
 T.en=[
@@ -465,6 +536,267 @@ Speaker, audience, occasion, intention
 Rhetorical strategies: ethos, pathos, logos
 Inclusive language ("we"), contrasts, repetition, appeals
 Effect on the audience`}
+,
+{t:"Vocabulary: UK",f:"Wichtige Begriffe Deutsch → Englisch",c:`Souveränität
+sovereignty
+The Leave campaign promised to restore national sovereignty.
+
+Volksabstimmung
+referendum
+to hold / call a referendum on sth
+
+Abgeordnete(r) im britischen Unterhaus
+Member of Parliament (MP), sits in the House of Commons
+
+Übertragung von Befugnissen an Schottland, Wales, Nordirland
+devolution
+devolved parliaments / assemblies
+
+koloniales Erbe
+colonial legacy
+to come to terms with the colonial past
+
+Klassensystem
+class system
+class divide, social mobility
+
+britische Privatschule
+public school / independent school (e.g. Eton)
+not to be confused with a state school
+
+einwanderungsfeindliche Politik
+hostile environment policy
+anti-immigration rhetoric
+
+Unabhängigkeitsbestrebung
+independence movement
+to campaign for independence
+
+Staatsoberhaupt
+head of state
+The monarch is head of state, the PM head of government.`},
+{t:"Vocabulary: USA",f:"Wichtige Begriffe Deutsch → Englisch",c:`Gewaltenteilung
+separation of powers
+legislative, executive, judicial branch
+
+gegenseitige Kontrolle der Staatsgewalten
+checks and balances
+
+Wahlmännergremium
+Electoral College
+swing state, popular vote
+
+Rassentrennung
+(racial) segregation
+to desegregate schools
+
+Bürgerrechtsbewegung
+civil rights movement
+nonviolent resistance, sit-ins
+
+Chancengleichheit
+equal opportunity / equality of opportunity
+
+gesellschaftlicher Aufstieg
+upward (social) mobility
+rags-to-riches story
+
+Recht auf Waffenbesitz
+the right to bear arms (Second Amendment)
+gun control, background checks
+
+Einwanderer ohne Papiere
+undocumented immigrants
+border security, path to citizenship
+
+Kulturkampf / politische Spaltung
+culture war / political polarization
+partisan divide`},
+{t:"Vocabulary: Nigeria",f:"Wichtige Begriffe Deutsch → Englisch",c:`die Unabhängigkeit erlangen
+to gain / achieve independence (Nigeria: 1960)
+
+indirekte Herrschaft
+indirect rule
+ruling through local traditional leaders
+
+Bürgerkrieg
+civil war
+the Biafran War (1967–1970)
+
+ethnische Spannungen
+ethnic tensions
+ethnic and religious fault lines
+
+Abhängigkeit vom Erdöl
+oil dependency
+oil revenues, resource curse
+
+Korruption
+corruption / graft
+to embezzle public funds
+
+Abwanderung von Fachkräften
+brain drain
+to emigrate in search of better prospects
+
+Verkehrssprache
+lingua franca
+English serves as Nigeria's lingua franca.
+
+Unternehmergeist
+entrepreneurial spirit
+a thriving start-up scene
+
+sich etwas aneignen und umgestalten
+to appropriate and reshape sth
+Nigerian English, Pidgin`},
+{t:"Vocabulary: identity and society",f:"Wichtige Begriffe Deutsch → Englisch",c:`Gruppenzwang
+peer pressure
+to give in to peer pressure
+
+Anpassung / Konformität
+conformity
+to conform to social norms
+
+dazugehören, sich einfügen
+to fit in / to belong
+a sense of belonging
+
+Selbstverwirklichung
+self-fulfilment / self-realisation
+
+Erwartungen gerecht werden
+to live up to (sb's) expectations
+
+Vorurteil
+prejudice
+to be prejudiced against sb
+
+Vielfalt
+diversity
+ethnic, cultural and sexual diversity
+
+Gleichstellung der Geschlechter
+gender equality
+gender pay gap
+
+Erwachsenwerden (Literatur)
+coming of age
+coming-of-age novel
+
+Hindernis
+obstacle / barrier
+to overcome obstacles`},
+{t:"Vocabulary: media",f:"Wichtige Begriffe Deutsch → Englisch",c:`gezielte Falschinformation
+disinformation (deliberate); misinformation (unintentional)
+
+Glaubwürdigkeit
+credibility
+a credible / reliable source
+
+Meinungsfreiheit
+freedom of speech / freedom of expression
+
+Sensationsgier im Journalismus
+sensationalism
+clickbait headlines
+
+Medienkompetenz
+media literacy
+
+Faktencheck
+fact-checking
+to verify information
+
+Datenschutz
+data protection / privacy
+to harvest user data
+
+süchtig machend
+addictive
+endless scrolling
+
+Reichweite
+reach
+to go viral
+
+Echokammer
+echo chamber
+filter bubble`},
+{t:"Vocabulary: globalisation and the future",f:"Wichtige Begriffe Deutsch → Englisch",c:`Nachhaltigkeit
+sustainability
+sustainable development
+
+den Klimawandel abmildern
+to mitigate climate change
+to adapt to climate change
+
+Ausbeutung
+exploitation
+sweatshop labour
+
+Lieferkette
+supply chain
+
+Fachkräftemangel
+skills shortage / labour shortage
+
+Arbeitsplatzunsicherheit
+job insecurity
+gig economy, zero-hours contract
+
+Überwachung
+surveillance
+surveillance state
+
+Gentechnik
+genetic engineering
+designer babies
+
+Asylbewerber
+asylum seeker; refugee (anerkannt/geflohen)
+
+Ungleichheit
+inequality
+the gap between rich and poor`},
+{t:"Useful phrases: analysis",f:"Redemittel für Analyse, Kommentar, Sprachmittlung und kreatives Schreiben",c:`Redemittel: eine Analyse einleiten
+The excerpt from the novel X by Y deals with ...
+In the following, I will analyse how the author uses ... to ...
+The text can be divided into three parts.
+
+Redemittel: Wirkung von Stilmitteln beschreiben
+The metaphor ... emphasises / highlights / conveys ...
+By using ..., the author creates an atmosphere of ...
+This makes the reader feel / question ...
+The repetition of ... underlines the character's ...
+
+Redemittel: Erzählperspektive analysieren
+The story is told by a first-person / third-person limited / omniscient narrator.
+The reader only learns about events from X's point of view, which ...
+The use of interior monologue gives insight into ...
+
+Redemittel: Kommentar und Stellungnahme
+In my opinion / From my point of view ...
+Admittedly ..., but ...
+One could argue that ... However, ...
+Taking everything into account, I am convinced that ...
+
+Redemittel: Argumente verknüpfen
+Furthermore, Moreover, In addition
+However, Nevertheless, On the other hand
+Consequently, As a result, Therefore
+For instance, To illustrate this, A case in point is ...
+
+Redemittel: Sprachmittlung (Mediation)
+According to the article in ..., ...
+The author points out / stresses that ...
+In Germany, the so-called "Abitur" (the final school exam) ...
+Kulturbegriffe kurz erklären statt wörtlich übersetzen
+
+Redemittel: kreative Aufgaben (Fortsetzung, innerer Monolog, Tagebuch)
+Stil und Ton des Originals aufgreifen, Erzählperspektive beibehalten
+Gedanken und Gefühle zeigen statt benennen (show, don't tell)
+Bezüge zur Vorlage herstellen, Figur bleibt glaubwürdig`}
 ];
 
 T.bi=[
