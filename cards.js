@@ -260,7 +260,23 @@ Wie wertet man ein Klimadiagramm aus?
 Aufbau einer Atlas- oder Materialauswertung?
 Einleitung: Thema, Raum, Quellen
 Hauptteil: Material systematisch auswerten, Daten mit Zahlen belegen, Zusammenhänge herstellen
-Schluss: Ergebnis zur Aufgabenfrage, bei AFB III eigenes begründetes Urteil`}
+Schluss: Ergebnis zur Aufgabenfrage, bei AFB III eigenes begründetes Urteil
+
+Wie wertet man eine Statistik oder ein Diagramm aus?
+1 Thema, Quelle, Raum, Zeitraum, Einheit (absolut, %, Index) benennen
+2 Kernaussage: Maximum, Minimum, Trend, Brüche, Vergleiche mit konkreten Zahlen
+3 Ursachen erklären (Fachwissen) und Grenzen der Darstellung nennen (gerundet, fehlende Jahre, Maßstab)
+Typischer Fehler: Werte nur abschreiben statt Entwicklung zusammenzufassen
+
+Wie interpretiert man eine thematische Karte?
+Titel, Legende, Maßstab, Raum und Zeit erfassen
+Räumliche Verteilung beschreiben: Schwerpunkte, Gefälle, Ausnahmen, Himmelsrichtungen
+Zusammenhänge zu anderen Karten oder Materialien herstellen (z. B. Klima und Landnutzung)
+
+Wie geht man mit einer Karikatur um?
+Beschreiben: Personen, Gegenstände, Text, Symbole
+Deuten: Was steht wofür? Welche Aussage, welche Kritik?
+Beurteilen: Ist die Aussage berechtigt, einseitig oder übertrieben? Mit Fachwissen begründen`}
 ,
 {t:"Raumbeispiele für die Klausur",f:"Konkrete Fallbeispiele mit Fakten, um Konzepte in Klausuren zu belegen",c:`Raumbeispiel Ruhrgebiet: Kernfakten?
 Polyzentrischer Ballungsraum, gut 5 Mio. Einwohner in 53 Kommunen
@@ -535,7 +551,34 @@ Analysing a speech or political text?
 Speaker, audience, occasion, intention
 Rhetorical strategies: ethos, pathos, logos
 Inclusive language ("we"), contrasts, repetition, appeals
-Effect on the audience`}
+Effect on the audience
+
+Analysing drama: key terms?
+Exposition, rising action, climax, falling action, resolution
+Dialogue, monologue, soliloquy (alone on stage), aside (to the audience)
+Stage directions: setting, movement, tone of voice
+Dramatic irony: the audience knows more than the character
+For re-creation tasks in the LK: keep dialogue form, characters' voices and stage directions
+
+Analysing film: key terms?
+Shots: extreme long shot, long shot, medium shot, close-up, extreme close-up
+Camera angles: high angle (character seems weak), low angle (powerful), eye level
+Camera movement: pan, tilt, tracking shot, zoom
+Sound: diegetic (in the scene) vs. non-diegetic (soundtrack, voice-over)
+Editing: cut, fade, cross-cutting; lighting: high-key, low-key
+Always link the technique to its effect
+
+Characterisation: how to write it?
+Direct characterisation: the narrator or others state traits
+Indirect characterisation: through actions, speech, appearance, thoughts, reactions of others
+Structure: introduction, outer appearance and situation, character traits with evidence, development, conclusion
+Use present tense and quotations with line numbers
+
+Formal letter, email, article or blog post: conventions?
+Formal letter/email: greeting (Dear Mr/Ms ...), clear purpose in the first paragraph, polite register, closing (Yours sincerely if name known, Yours faithfully if not; in emails often Kind regards)
+Letter to the editor: refer to the article, state opinion, argue, appeal
+Article: headline, lead paragraph (who, what, when, where, why), neutral to semi-formal
+Blog post: catchy title, personal and lively tone, address readers directly`}
 ,
 {t:"Vocabulary: UK",f:"Wichtige Begriffe Deutsch → Englisch",c:`Souveränität
 sovereignty
@@ -934,7 +977,34 @@ Bezug zur Fotosynthese: Produkte der einen sind Ausgangsstoffe der anderen
 Dünnschichtchromatografie von Blattfarbstoffen – Prinzip und Rf-Wert?
 Farbstoffe wandern unterschiedlich weit mit dem Fließmittel (Löslichkeit vs. Bindung an die Platte)
 Rf = Laufstrecke Substanz ÷ Laufstrecke Fließmittelfront
-Carotine laufen am weitesten, dann Xanthophylle, Chlorophyll a, Chlorophyll b`},
+Carotine laufen am weitesten, dann Xanthophylle, Chlorophyll a, Chlorophyll b
+
+Bau eines Laubblatts und seine Angepasstheit an die Fotosynthese?
+Cuticula und Epidermis: Schutz, Verdunstungsschutz
+Palisadengewebe: viele Chloroplasten, Hauptort der Fotosynthese
+Schwammgewebe mit Interzellularen: Gasaustausch
+Spaltöffnungen (meist unten): CO₂-Aufnahme, O₂- und Wasserdampfabgabe, regulierbar
+Leitbündel: Wasser hin (Xylem), Zucker weg (Phloem)
+Sonnenblätter dicker mit mehrschichtigem Palisadengewebe, Schattenblätter dünner
+
+Stofftransport zwischen Kompartimenten – Beispiele?
+Pyruvat wird aus dem Cytoplasma in die Mitochondrienmatrix transportiert
+ATP verlässt das Mitochondrium im Austausch gegen ADP (Translokator)
+Triosephosphat wird aus dem Chloroplasten ins Cytoplasma exportiert (Saccharosebildung)
+Protonengradient: H⁺ wird über die innere Mitochondrienmembran bzw. Thylakoidmembran gepumpt
+Prinzip: Membranen trennen Reaktionsräume, Transportproteine verbinden sie
+
+Energieumwandlung und Energieentwertung?
+Fotosynthese wandelt Lichtenergie in chemische Energie (Glucose) um
+Zellatmung wandelt chemische Energie in ATP um, ein großer Teil wird als Wärme frei
+Bei jeder Umwandlung geht nutzbare Energie als Wärme verloren (Entwertung)
+Deshalb fließt Energie im Ökosystem nur in eine Richtung und muss ständig nachgeliefert werden
+
+Wie hängen aufbauender und abbauender Stoffwechsel zusammen?
+Produkte der Fotosynthese (Glucose, O₂) sind Ausgangsstoffe der Zellatmung
+Produkte der Zellatmung (CO₂, H₂O) sind Ausgangsstoffe der Fotosynthese
+Pflanzen betreiben beides, Tiere nur den Abbau
+Gemeinsamkeiten: Elektronentransportketten, chemiosmotische ATP-Bildung, Redoxreaktionen`},
 {t:"Ökologie",f:"Biotop und Biozönose · Toleranzkurven und ökologische Potenz · Stoffkreislauf und Energiefluss · Beziehungen · ökologische Nische · Einfluss des Menschen, Biodiversität · Freilandmethoden und Bestimmungsschlüssel",c:`Biotop, Biozönose, Ökosystem?
 Biotop: Lebensraum mit abiotischen Faktoren
 Biozönose: Lebensgemeinschaft aller Organismen darin
@@ -1110,7 +1180,7 @@ Alternativ: Vorzeichenwechsel von f' (+ nach − = Hochpunkt)
 Bedingungen für Wendepunkte?
 Notwendig: f''(x) = 0
 Hinreichend: f'''(x) ≠ 0 (oder Vorzeichenwechsel von f'')
-Wendepunkt = Stelle der stärksten Steigung/des stärksten Gefälles
+Am Wendepunkt ist die Steigung lokal am größten oder am kleinsten (stärkster Anstieg bzw. stärkstes Gefälle in der Umgebung)
 Sattelpunkt: Wendepunkt mit f'(x) = 0
 
 Symmetrie ganzrationaler Funktionen?
@@ -1174,7 +1244,24 @@ Bsp.: Wassermenge aus Zuflussrate
 Produktsumme und Integral?
 Fläche wird durch Rechtecke angenähert (Ober- und Untersumme)
 Je schmaler die Rechtecke, desto genauer → Grenzwert = bestimmtes Integral
-Deutung: Rate × Zeit = Änderung des Bestands`},
+Deutung: Rate × Zeit = Änderung des Bestands
+
+Wie löst man Gleichungen mit der e-Funktion?
+eˣ = a (a > 0) ⇔ x = ln a
+e^(kx) = a ⇔ x = ln(a) ÷ k
+Satz vom Nullprodukt: (x − 2)·eˣ = 0 ⇔ x = 2, da eˣ nie 0 ist
+ln(1) = 0, ln(e) = 1
+
+Sinus- und Kosinusfunktion f(x) = a·sin(b·(x − c)) + d?
+|a| = Amplitude
+Periode p = 2π ÷ b
+c: Verschiebung nach rechts, d: Verschiebung nach oben (Mittellinie y = d)
+Wertebereich: von d − |a| bis d + |a|
+
+Parameter in Funktionen interpretieren und bestimmen?
+Im Sachkontext: Was bedeutet der Parameter (Startwert, Wachstumsrate, Höhe, Streckung)?
+Bestimmen: Bedingung aus dem Text aufstellen (Punkt liegt auf dem Graphen, Steigung, Maximum) und nach dem Parameter auflösen
+Bsp.: f(t) = 50·e^(kt) mit f(4) = 100 → e^(4k) = 2 → k = ln(2) ÷ 4 ≈ 0,173`},
 {t:"Analytische Geometrie",f:"Skalarprodukt · Ebenen in Parameter- und Koordinatenform, Normalenvektor · Schnittwinkel · Schnittpunkte und Lagebeziehungen · Lineare Gleichungssysteme",c:`Skalarprodukt und Orthogonalität?
 a·b = a₁b₁ + a₂b₂ + a₃b₃
 a·b = 0 ⇔ a und b stehen senkrecht aufeinander

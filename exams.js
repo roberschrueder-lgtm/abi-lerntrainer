@@ -6,16 +6,15 @@ const EX = [
 
 // ===================== ERDKUNDE LK =====================
 {id:"ek-k1", s:"ek", kind:"klausur", min:300, title:"Strukturwandel im Ruhrgebiet", meta:"Leistungskurs · Inhaltsfeld 4 · 100 Punkte",
-note:"Übungsmaterial: Zahlen sind gerundet und für Übungszwecke vereinfacht. Nicht als Quelle zitieren. Im echten Abitur wählst du aus drei Aufgaben; das hier entspricht einer davon. Atlas bereitlegen. Punkteverteilung zur Orientierung, nicht amtlich.",
+note:"Übungsmaterial: Zahlen sind gerundet und für Übungszwecke vereinfacht. Nicht als Quelle zitieren. Im echten Abitur bekommst du drei Aufgaben zur Auswahl; diese Probeklausur entspricht einer solchen Aufgabe. Atlas bereitlegen. Punkteverteilung zur Orientierung, nicht amtlich.",
 sections:[{title:"Material", material:[
 {t:"M1 · Das Ruhrgebiet im Überblick", body:`Das Ruhrgebiet liegt im Westen Nordrhein-Westfalens zwischen den Flüssen Ruhr im Süden und Lippe im Norden, im Westen begrenzt durch den Rhein. Mit gut 5 Millionen Einwohnern in 53 Kommunen ist es einer der größten Ballungsräume Europas. Es gibt kein einzelnes Zentrum, sondern mehrere Großstädte wie Dortmund, Essen, Duisburg, Bochum und Gelsenkirchen.
 Ab Mitte des 19. Jahrhunderts entwickelte sich die Region auf Grundlage der Steinkohle zum wichtigsten Montanrevier Deutschlands. Kohle und Stahl prägten Wirtschaft, Siedlungsstruktur und Gesellschaft über mehr als 100 Jahre. 2018 schloss mit Prosper-Haniel in Bottrop die letzte Steinkohlenzeche.`},
-{t:"M2 · Beschäftigte im Steinkohlenbergbau des Ruhrgebiets (gerundet)", body:`1957: ca. 500.000
-1970: ca. 200.000
-1990: ca. 110.000
-2005: ca. 30.000
-2015: ca. 8.000
-2019: 0 (Ende des Steinkohlenbergbaus 2018)`},
+{t:"M2 · Beschäftigte im deutschen Steinkohlenbergbau (gerundet; der größte Teil arbeitete im Ruhrgebiet)", body:`1960: ca. 500.000
+1970: ca. 240.000
+1990: ca. 130.000
+2000: ca. 58.000
+2018: Ende des Steinkohlenbergbaus in Deutschland`},
 {t:"M3 · Anteile der Wirtschaftssektoren an den Beschäftigten im Ruhrgebiet (gerundet)", body:`              1970     heute
 Primär:        2 %      < 1 %
 Sekundär:     58 %      ca. 20 %
@@ -27,7 +26,7 @@ Kritiker bemängeln, dass Logistikjobs oft schlecht bezahlt, körperlich belaste
 Gleichzeitig wächst der Wissenssektor: Über 20 Hochschulen mit einer sechsstelligen Zahl von Studierenden machen die Region zu einer der dichtesten Hochschullandschaften Europas. Städte bauen Glasfasernetze aus, Gründerzentren entstehen in alten Industriegebäuden. Viele Absolventen ziehen allerdings nach dem Studium in andere Regionen, etwa nach Düsseldorf, Köln oder München.`}
 ], tasks:[
 {op:"Lokalisieren, beschreiben", text:"Lokalisieren Sie das Ruhrgebiet und beschreiben Sie die Entwicklung der Beschäftigung im Bergbau sowie die Veränderung der Wirtschaftsstruktur (M1–M3).", pts:22, sol:`Lokalisierung (Atlas): Westen von NRW, zwischen Ruhr (S) und Lippe (N), Rhein im W; Großstädte Duisburg, Essen, Bochum, Dortmund, Gelsenkirchen; polyzentrischer Ballungsraum, gut 5 Mio. Einwohner.
-Bergbau (M2): Rückgang von ca. 500.000 (1957) auf null (2019), also vollständiger Verlust; stärkster Rückgang 1957–1970 (ca. −60 %), danach fortgesetzter Abbau; Ende 2018.
+Bergbau (M2): Rückgang von ca. 500.000 (1960) bis zum Ende 2018, also vollständiger Verlust; schon 1960–1970 etwa Halbierung, danach fortgesetzter Abbau (2000 nur noch ca. 58.000). Hinweis: M2 zeigt Deutschland, das Ruhrgebiet war das mit Abstand größte Revier.
 Wirtschaftsstruktur (M3): Anteil des sekundären Sektors fällt von 58 % auf ca. 20 %, tertiärer Sektor steigt von 40 % auf ca. 80 % → Tertiärisierung. Primärsektor unbedeutend.
 Arbeitslosigkeit dauerhaft über Landesschnitt, besonders im Norden (Gelsenkirchen) → Strukturwandel ist nicht vollständig gelungen.
 Für volle Punkte: Zahlen korrekt verwenden, Entwicklung beschreiben (nicht erklären), Fachbegriffe (Tertiärisierung, Montanrevier).`},

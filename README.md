@@ -1,6 +1,6 @@
 # Abi 2027 Lerntrainer
 
-Karteikarten-App fürs NRW-Abitur 2027 (Erdkunde LK, Englisch LK, Biologie, Mathe mündlich). 185 Karten nach den offiziellen Vorgaben, Wiederholung nach dem Leitner-System, eigene Karten, funktioniert offline und lässt sich auf dem Handy wie eine App installieren.
+Karteikarten-App fürs NRW-Abitur 2027 (Erdkunde LK, Englisch LK, Biologie, Mathe mündlich). 277 Karten nach den offiziellen Vorgaben, Probeklausuren mit Erwartungshorizont, mündliche Mathe-Probeprüfungen, Wiederholung nach dem Leitner-System, eigene Karten, funktioniert offline und lässt sich auf dem Handy wie eine App installieren.
 
 ## Auf dem Handy installieren
 1. App-Link im Browser öffnen (siehe unten, GitHub Pages).

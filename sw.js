@@ -1,6 +1,6 @@
 // Service Worker: App-Dateien offline verfügbar machen.
 // Bei Änderungen an Dateien VERSION erhöhen, damit Handys die neue Version laden.
-const VERSION = "abi27-v4";
+const VERSION = "abi27-v5";
 const FILES = ["./", "index.html", "styles.css", "app.js", "cards.js", "exams.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/maskable-512.png"];
 
 self.addEventListener("install", e => {
