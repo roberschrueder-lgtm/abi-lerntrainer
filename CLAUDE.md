@@ -6,7 +6,8 @@ Installierbare Web-App (PWA) mit Karteikarten fürs NRW-Abitur 2027. Fächer: Er
 - `index.html` – Seitenstruktur
 - `styles.css` – Design (Hell/Dunkel über `light-dark()`)
 - `cards.js` – **alle Lerninhalte**: `T` (Themen + Karten pro Fach), `S` (Fächer, Farben, Prüfungsinfos)
-- `app.js` – Logik: Leitner-Wiederholung, Themenansicht, eigene Karten, Backup
+- `app.js` – Logik: Ansichten Heute/Fächer/Suche/Statistik (Hash-Routing), Lernrunde (Leitner, Rückgängig, Markieren), Lernplan pro Prüfungstermin, Tagesziel/Serie, eigene Karten, Backup
+- Zustand in localStorage `abi27`: `c` Kartenstand {b Box, d fällig JJJJMMTT, t Zeit}, `u` eigene Karten, `exams` Termine pro Fach, `goal`, `log` Wiederholungen pro Tag, `flag` markierte Karten, `best` beste Serie
 - `sw.js` – Service Worker für Offline-Betrieb
 - `manifest.webmanifest`, `icons/` – Installation auf dem Homescreen
 
@@ -20,7 +21,9 @@ Kein Build-Schritt, keine Abhängigkeiten. Lokal testen: `python3 -m http.server
 - Inhalte richten sich nach den Vorgaben Abitur 2027 NRW: https://www.standardsicherung.schulministerium.nrw.de
 - Bio- und Mathe-Themen stammen aus der Fassung für Weiterbildungskollegs; mit der Gymnasial-Fassung abgleichen, sobald verfügbar.
 
+## Design
+Ruhig und nativ: Systemschrift, neutrale Flächen, ein Blau-Akzent, Fachfarben nur als Punkt/Balken (`COL` in app.js). Keine Verläufe, keine Emojis.
+
 ## Ideen für später
 - Karten aus Fotos von Unterlagen erzeugen (Claude API, Key nie im Frontend speichern)
 - Übungsaufgaben aus alten Abiklausuren
-- Lernstatistik pro Tag / Streak
