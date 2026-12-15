@@ -20,7 +20,7 @@ Kein Build-Schritt, keine Abhängigkeiten. Lokal testen: `python3 -m http.server
 - Speicherschlüssel `abi27` in localStorage nicht ändern (Fortschritt der Nutzer).
 - Nach jeder Änderung an ausgelieferten Dateien `VERSION` in `sw.js` erhöhen.
 - Inhalte richten sich nach den Vorgaben Abitur 2027 NRW: https://www.standardsicherung.schulministerium.nrw.de
-- Bio- und Mathe-Themen stammen aus der Fassung für Weiterbildungskollegs; mit der Gymnasial-Fassung abgleichen, sobald verfügbar.
+- Bio-Themen mit der Gymnasial-Fassung (biologie_2027_gg.pdf) abgeglichen. Mathe-Themen stammen aus der WbK-Fassung; Mathe ist mündlich, daher weniger kritisch.
 
 ## Design
 Ruhig und nativ: Systemschrift, neutrale Flächen, ein Blau-Akzent, Fachfarben nur als Punkt/Balken (`COL` in app.js). Keine Verläufe, keine Emojis.
